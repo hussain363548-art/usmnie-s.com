@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usmani's Financial Consultancy - Empowering Islamic Finance, Globally</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{
+            --page-bg:#f4f1f3;
+            --surface:#ffffff;
+            --surface-soft:#ececec;
+            --accent:#e8b9c8;
+            --accent-strong:#c98aa8;
+            --accent-dark:#8f5f72;
+            --text:#5f5f5f;
+            --text-dark:#1f1f1f;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;scroll-padding-top:90px;}
+        body{font-family:'Poppins',sans-serif;background:var(--page-bg);color:var(--text);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+        ::-webkit-scrollbar{width:7px;}
+        ::-webkit-scrollbar-track{background:var(--surface-soft);}
+        ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+
+        /* ========== PAGE LOAD SLIDE OVERLAY ========== */
+        .page-loader{
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            background:linear-gradient(135deg,#1B4332 0%,#0F1E33 40%,#1A1A2E 100%);
+            z-index:9999;
+            display:flex;align-items:center;justify-content:center;flex-direction:column;
+            transition:transform 1s cubic-bezier(.76,0,.24,1), opacity .6s ease;
+            transform:translateY(0);
+        }
+        .page-loader.slide-up{
+            transform:translateY(-100%);
+            opacity:0;
+            pointer-events:none;
+        }
+        .loader-logo{
+            font-family:'Playfair Display',serif;
+            font-size:32px;font-weight:700;color:#FFF;
+            letter-spacing:2px;margin-bottom:8px;
+            opacity:0;transform:translateY(20px);
+            animation:loaderFadeIn .6s .2s ease forwards;
+        }
+        .loader-sub{
+            font-size:11px;font-weight:400;
+            color:rgba(255,255,255,.5);
+            letter-spacing:3px;text-transform:uppercase;
+            opacity:0;transform:translateY(20px);
+            animation:loaderFadeIn .6s .4s ease forwards;
+        }
+        .loader-bar-wrap{
+            width:160px;height:2px;background:rgba(255,255,255,.1);
+            border-radius:10px;margin-top:28px;overflow:hidden;
+            opacity:0;animation:loaderFadeIn .4s .5s ease forwards;
+        }
+        .loader-bar{
+            width:0%;height:100%;
+            background:linear-gradient(90deg,#E8D48B,#C9A84C);
+            border-radius:10px;
+            animation:loaderFill 1.6s .6s cubic-bezier(.4,0,.2,1) forwards;
+        }
+        @keyframes loaderFadeIn{to{opacity:1;transform:translateY(0);}}
+        @keyframes loaderFill{to{width:100%;}}
+
+        /* ========== HERO SLIDE-DOWN ENTRANCE ========== */
+        .hero-badge,.hero-overlay h1,.hero-overlay p,.hero-btns,.scroll-indicator{
+            opacity:0;
+            transform:translateY(-70px);
+            animation:heroSlideDown 1s cubic-bezier(.16,1,.3,1) forwards;
+        }
+        .hero-overlay h1{animation-delay:.9s;}
+        .hero-overlay p{animation-delay:1.1s;}
+        .hero-btns{animation-delay:1.3s;}
+        .scroll-indicator{animation-delay:1.6s;}
+        @keyframes heroSlideDown{
+            from{opacity:0;transform:translateY(-70px) scale(.97);filter:blur(6px);}
+            to{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+        }
+
+        /* NAVBAR slide down */
+        .navbar{
+            opacity:0;transform:translateY(-100%);
+            animation:navSlideDown .8s .7s cubic-bezier(.16,1,.3,1) forwards;
+        }
+        @keyframes navSlideDown{
+            from{opacity:0;transform:translateY(-100%);}
+            to{opacity:1;transform:translateY(0);}
+        }
+
+        /* NAVBAR */
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent;height:72px;transition:background .4s,box-shadow .4s;}
+        .navbar.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(14px);box-shadow:0 1px 16px rgba(0,0,0,.06);}
+        .navbar.scrolled .logo .top{color:#1A1A1A;}
+        .navbar.scrolled .logo .bottom{color:#888;}
+        .navbar.scrolled .nav-center a{color:#555;}
+        .navbar.scrolled .nav-center a.active{color:#1A1A1A;}
+        .navbar.scrolled .nav-center a::after{background:#1A1A1A;}
+        .navbar.scrolled .lang-btn{color:#555;border-color:#E0E0E0;}
+        .navbar.scrolled .hamburger span{background:#1A1A1A;}
+        .nav-inner{max-width:1200px;margin:0 auto;padding:0 40px;height:100%;display:flex;align-items:center;justify-content:space-between;}
+        .logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;cursor:pointer;}
+        .logo .top{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#FFF;letter-spacing:1.5px;transition:color .4s;}
+        .logo .bottom{font-family:'Poppins',sans-serif;font-size:10.5px;font-weight:400;color:rgba(255,255,255,.65);letter-spacing:2.5px;text-transform:uppercase;transition:color .4s;}
+        .nav-center{display:flex;align-items:center;gap:36px;list-style:none;}
+        .nav-center a{text-decoration:none;color:rgba(255,255,255,.85);font-size:14px;font-weight:500;padding:0;position:relative;transition:color .3s;cursor:pointer;letter-spacing:.3px;}
+        .nav-center a::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:#FFF;border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .3s ease;}
+        .nav-center a:hover{color:#FFF;}.nav-center a:hover::after{transform:scaleX(1);}
+        .nav-center a.active{color:#FFF;font-weight:600;}.nav-center a.active::after{transform:scaleX(1);}
+        .nav-right{display:flex;align-items:center;gap:20px;}
+        .lang-btn{display:flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);font-family:'Poppins',sans-serif;cursor:pointer;transition:all .3s;position:relative;}
+        .lang-btn i.fa-chevron-down{font-size:9px;transition:transform .3s;}
+        .lang-btn:hover{border-color:rgba(255,255,255,.6);color:#FFF;}
+        .lang-btn.open i.fa-chevron-down{transform:rotate(180deg);}
+        .lang-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#FFF;border:1px solid #E8E8E8;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.12);min-width:140px;padding:6px 0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s ease;}
+        .lang-dropdown.show{opacity:1;visibility:visible;transform:translateY(0);}
+        .lang-dropdown a{display:flex;align-items:center;gap:10px;padding:9px 16px;text-decoration:none;font-size:13px;color:#555;transition:all .2s;cursor:pointer;}
+        .lang-dropdown a:hover{background:#F5F0F1;color:#1A1A1A;}
+        .lang-dropdown a.active-lang{color:#1A1A1A;font-weight:600;}
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+        .hamburger span{width:22px;height:2px;background:#FFF;border-radius:2px;transition:background .4s;}
+
+        /* HERO */
+        .hero{position:relative;width:100%;height:100vh;min-height:700px;overflow:hidden;}
+        .hero-img{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;}
+        .hero-slide-track{position:relative;width:100%;height:100%;}
+        .hero-slide-group{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;animation:heroSlide 8s ease-in-out infinite;}
+        .hero-slide-group img{width:100%;height:100%;object-fit:cover;display:block;}
+        .hero-slide-group:nth-child(1){animation-delay:0s;}
+        .hero-slide-group:nth-child(2){animation-delay:4s;}
+        @keyframes heroSlide{
+            0%{opacity:0;transform:scale(1.02);} 
+            8%{opacity:1;transform:scale(1);} 
+            42%{opacity:1;transform:scale(1);} 
+            50%{opacity:0;transform:scale(1.02);} 
+            100%{opacity:0;transform:scale(1.02);} 
+        }
+        .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px 40px;background:linear-gradient(to bottom,rgba(15,10,30,.35) 0%,rgba(20,15,40,.25) 30%,rgba(10,15,35,.30) 60%,rgba(10,8,25,.50) 100%);}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);padding:9px 22px;border-radius:50px;margin-bottom:24px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;letter-spacing:2.5px;text-transform:uppercase;}
+        .hero-badge i{color:#E8D48B;font-size:12px;}
+        .hero-overlay h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5.5vw,64px);color:#FFF;margin-bottom:20px;text-shadow:0 3px 24px rgba(0,0,0,.35);line-height:1.12;max-width:880px;font-weight:700;}
+        .hero-overlay h1 em{font-style:normal;color:#E8D48B;}
+        .hero-overlay p{color:rgba(255,255,255,.82);font-size:clamp(13px,1.35vw,16.5px);max-width:620px;margin-bottom:36px;line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.25);font-weight:400;}
+        .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+        .h-btn{padding:14px 38px;border-radius:50px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:all .35s;display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:none;}
+        .h-btn.gold{background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:#FFF;box-shadow:0 4px 22px rgba(201,140,165,.28);}
+        .h-btn.gold:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(201,140,165,.35);}
+        .h-btn.ghost{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#FFF;}
+        .h-btn.ghost:hover{background:rgba(255,255,255,.20);transform:translateY(-3px);}
+        .scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5;}
+        .scroll-indicator span{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;}
+        .scroll-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;position:relative;}
+        .scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;border-radius:3px;background:rgba(255,255,255,.6);animation:scrollDot 2s ease-in-out infinite;}
+        @keyframes scrollDot{0%{opacity:1;top:6px;}100%{opacity:0;top:20px;}}
+
+        /* ABOUT */
+        .about-section{padding:90px 40px 100px;max-width:1200px;margin:0 auto;}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+        .about-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--accent-dark);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+        .about-label .dash{display:block;width:30px;height:2.5px;background:var(--accent-dark);border-radius:2px;flex-shrink:0;}
+        .about-heading{font-family:'Playfair Display',serif;font-size:clamp(25px,2.8vw,33px);font-weight:700;color:var(--text-dark);line-height:1.3;margin-bottom:22px;}
+        .about-heading em{font-style:normal;color:var(--accent-dark);}
+        .about-text{font-size:14px;line-height:1.9;color:#777;margin-bottom:14px;}
+        .leader-box{display:flex;align-items:center;gap:12px;background:rgba(232,185,200,.12);border-left:3px solid var(--accent-dark);padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0 28px;}
+        .leader-box .leader-ico{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent-strong),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0;}
+        .leader-box .leader-info .title{font-size:10px;color:#999;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;margin-bottom:2px;}
+        .leader-box .leader-info .name{font-size:14px;color:#1A1A1A;font-weight:600;line-height:1.3;}
+        .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        .mv-card{background:#FFF;border:1px solid #EAE2E5;border-radius:14px;padding:22px 20px;transition:all .35s;}
+        .mv-card:hover{box-shadow:0 8px 28px rgba(201,107,142,.10);transform:translateY(-3px);border-color:transparent;}
+        .mv-ico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2D6A4F,#1B4332);display:flex;align-items:center;justify-content:center;color:#E8D48B;font-size:15px;margin-bottom:14px;}
+        .mv-card h4{font-size:14px;font-weight:600;color:#1A1A1A;margin-bottom:8px;}
+        .mv-card p{font-size:12.5px;line-height:1.85;color:#999;}
+        .about-right{position:relative;}
+        .about-img-wrap{border-radius:20px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.08);position:relative;}
+        .about-img-wrap img{width:100%;height:580px;object-fit:cover;display:block;}
+        .corner-tl{position:absolute;top:-5px;left:-5px;width:70px;height:70px;border-top:3px solid #2D6A4F;border-left:3px solid #2D6A4F;border-radius:0 0 12px 0;z-index:2;}
+        .corner-br{position:absolute;bottom:-5px;right:-5px;width:70px;height:70px;border-bottom:3px solid #C96B8E;border-right:3px solid #C96B8E;border-radius:12px 0 0 0;z-index:2;}
+        .exp-badge{position:absolute;bottom:26px;right:26px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:14px;padding:16px 20px;box-shadow:0 6px 24px rgba(0,0,0,.10);display:flex;align-items:center;gap:14px;z-index:3;}
+        .exp-badge .badge-ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#2D6A4F,#1B4332);display:flex;align-items:center;justify-content:center;color:#E8D48B;font-size:18px;flex-shrink:0;}
+        .exp-badge .badge-txt .num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1A1A1A;line-height:1;}
+        .exp-badge .badge-txt .lab{font-size:10px;color:#999;letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+        /* SERVICES */
+        .services-section{padding:90px 40px 100px;max-width:1200px;margin:0 auto;}
+        .srv-header{text-align:center;margin-bottom:56px;}
+        .srv-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--accent-dark);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;}
+        .srv-label::before,.srv-label::after{content:'';display:block;width:28px;height:1.5px;background:var(--accent);border-radius:2px;}
+        .srv-header h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3.2vw,36px);font-weight:700;color:#1A1A1A;line-height:1.25;margin-bottom:14px;max-width:600px;margin-left:auto;margin-right:auto;}
+        .srv-header p{font-size:14px;color:#999;max-width:560px;margin:0 auto;line-height:1.85;}
+        .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+        .srv-card{background:#FFF;border-radius:16px;overflow:hidden;border:1px solid #EBE4E7;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;}
+        .srv-card:hover{transform:translateY(-8px);box-shadow:0 16px 48px rgba(0,0,0,.08);border-color:transparent;}
+        .srv-card-img{width:100%;height:200px;overflow:hidden;position:relative;}
+        .srv-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+        .srv-card:hover .srv-card-img img{transform:scale(1.06);}
+        .srv-card-num{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#2D6A4F;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+        .srv-card-body{padding:24px 22px 26px;}
+        .srv-card-cat{font-size:10px;font-weight:600;color:#C96B8E;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+        .srv-card-body h4{font-size:15px;font-weight:600;color:#1A1A1A;margin-bottom:10px;line-height:1.35;}
+        .srv-card-body p{font-size:13px;line-height:1.85;color:#999;margin-bottom:20px;}
+        .learn-more{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:#2563EB;cursor:pointer;transition:all .3s;background:none;border:none;font-family:'Poppins',sans-serif;padding:0;}
+        .learn-more i{font-size:11px;transition:transform .3s;}
+        .learn-more:hover{color:#1D4ED8;}.learn-more:hover i{transform:translateX(5px);}
+        .srv-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#2563EB,#C96B8E);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+        .srv-card:hover::after{transform:scaleX(1);}
+
+        /* ETHICAL */
+        .ethical-section{background:linear-gradient(135deg,#2D6A4F 0%,#1B4332 50%,#1A3A2E 100%);padding:100px 40px;position:relative;overflow:hidden;}
+        .ethical-section::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.03);}
+        .ethical-section::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.02);}
+        .ethical-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+        .ethical-header{text-align:center;margin-bottom:60px;}
+        .ethical-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:#E8D48B;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+        .ethical-label::before,.ethical-label::after{content:'';display:block;width:28px;height:1.5px;background:rgba(232,212,139,.4);border-radius:2px;}
+        .ethical-header h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:#FFF;line-height:1.3;margin-bottom:14px;max-width:700px;margin-left:auto;margin-right:auto;}
+        .ethical-header p{font-size:14px;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto;line-height:1.85;}
+        .ethical-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+        .ethical-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 24px;text-align:center;transition:all .4s;position:relative;overflow:hidden;}
+        .ethical-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:3px;background:linear-gradient(90deg,transparent,#E8D48B,transparent);transition:width .4s ease;}
+        .ethical-card:hover::before{width:100%;}
+        .ethical-card:hover{background:rgba(255,255,255,.10);transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,.2);}
+        .ethical-ico{width:68px;height:68px;border-radius:50%;background:rgba(232,212,139,.1);border:1px solid rgba(232,212,139,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:26px;color:#E8D48B;transition:all .35s;}
+        .ethical-card:hover .ethical-ico{background:linear-gradient(135deg,#E8D48B,#C9A84C);color:#1B4332;transform:scale(1.08);border-color:transparent;box-shadow:0 4px 20px rgba(232,212,139,.3);}
+        .ethical-card h4{font-size:15px;font-weight:600;color:#FFF;margin-bottom:10px;line-height:1.4;}
+        .ethical-card p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);}
+        /* TEAM */
+        .team-section{padding:100px 40px;max-width:1200px;margin:0 auto;}
+        .team-header{text-align:center;margin-bottom:18px;}
+        .team-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--accent-dark);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+        .team-label::before,.team-label::after{content:'';display:block;width:28px;height:1.5px;background:var(--accent);border-radius:2px;}
+        .team-header h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:#1A1A1A;line-height:1.3;max-width:700px;margin-left:auto;margin-right:auto;}
+        .team-intro{text-align:center;max-width:800px;margin:0 auto 50px;font-size:14px;line-height:1.9;color:#888;}
+        .team-intro strong{color:#3D2B2B;}
+        .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:880px;margin:0 auto;}
+        .team-member{text-align:center;transition:all .4s;}
+        .team-member:hover{transform:translateY(-8px);}
+        .team-photo{width:100%;max-width:380px;margin:0 auto 26px;border-radius:20px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.08);position:relative;}
+        .team-photo img{width:100%;height:440px;object-fit:cover;display:block;transition:transform .6s ease;}
+        .team-member:hover .team-photo img{transform:scale(1.04);}
+        .team-photo::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:40%;background:linear-gradient(to top,rgba(0,0,0,.25),transparent);pointer-events:none;}
+        .team-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1A1A1A;margin-bottom:10px;}
+        .team-role{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#2D6A4F,#1B4332);color:#E8D48B;padding:8px 26px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;}
+
+        /* TRAINING */
+        .training-section{padding:100px 40px;max-width:1200px;margin:0 auto;}
+        .training-header{text-align:center;margin-bottom:56px;}
+        .training-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--accent-dark);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+        .training-label::before,.training-label::after{content:'';display:block;width:28px;height:1.5px;background:var(--accent);border-radius:2px;}
+        .training-header h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:#1A1A1A;line-height:1.3;max-width:700px;margin-left:auto;margin-right:auto;}
+        .training-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+        .training-desc{font-size:14px;line-height:1.9;color:#888;margin-bottom:30px;}
+        .train-feat{display:flex;gap:18px;align-items:flex-start;margin-bottom:28px;padding:22px 24px;background:#FFF;border-radius:16px;border:1px solid #EAE2E5;transition:all .35s;}
+        .train-feat:hover{box-shadow:0 8px 28px rgba(201,107,142,.10);transform:translateX(6px);border-color:transparent;}
+        .train-feat-ico{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2D6A4F,#1B4332);display:flex;align-items:center;justify-content:center;color:#E8D48B;font-size:20px;flex-shrink:0;transition:all .35s;}
+        .train-feat:hover .train-feat-ico{transform:scale(1.08);box-shadow:0 4px 16px rgba(45,106,79,.3);}
+        .train-feat h4{font-size:15px;font-weight:600;color:#1A1A1A;margin-bottom:6px;line-height:1.4;}
+        .train-feat p{font-size:13px;line-height:1.8;color:#999;}
+        .training-right{}
+        .training-img-wrap{border-radius:20px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.08);position:relative;margin-bottom:24px;}
+        .training-img-wrap img{width:100%;height:380px;object-fit:cover;display:block;transition:transform .6s ease;}
+        .training-img-wrap:hover img{transform:scale(1.04);}
+        .training-img-caption{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(to top,rgba(27,67,50,.92) 0%,rgba(27,67,50,.60) 60%,transparent 100%);padding:40px 28px 24px;}
+        .training-img-caption h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:#FFF;margin-bottom:6px;}
+        .training-img-caption p{font-size:13px;line-height:1.75;color:rgba(255,255,255,.75);}
+        .training-extra{font-size:13.5px;line-height:1.85;color:#999;padding:20px 24px;background:#FFF;border-radius:14px;border:1px solid #EAE2E5;}
+        .training-extra strong{color:#3D2B2B;}
+
+        /* TESTIMONIALS */
+        .testimonial-section{padding:100px 40px;max-width:1200px;margin:0 auto;}
+        .testi-header{text-align:center;margin-bottom:18px;}
+        .testi-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--accent-dark);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+        .testi-label::before,.testi-label::after{content:'';display:block;width:28px;height:1.5px;background:var(--accent);border-radius:2px;}
+        .testi-header h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:#1A1A1A;line-height:1.3;max-width:700px;margin-left:auto;margin-right:auto;}
+        .testi-intro{text-align:center;max-width:780px;margin:0 auto 50px;font-size:14px;line-height:1.9;color:#888;}
+        .testi-intro strong{color:#3D2B2B;}
+        .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+        .testi-card{background:#FFF;border-radius:18px;padding:30px 26px 28px;border:1px solid #EAE2E5;transition:all .4s;position:relative;}
+        .testi-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(201,107,142,.12);border-color:transparent;}
+        .testi-quote{font-size:30px;color:#D4A0B0;margin-bottom:14px;line-height:1;}
+        .testi-stars{color:#C9A84C;font-size:13px;margin-bottom:16px;display:flex;gap:2px;}
+        .testi-text{font-size:13.5px;line-height:1.9;color:#777;margin-bottom:22px;font-style:italic;}
+        .testi-divider{width:40px;height:2px;background:linear-gradient(90deg,#D4A0B0,#2D6A4F);border-radius:10px;margin:0 auto 20px;}
+        .testi-author{display:flex;align-items:center;gap:14px;}
+        .testi-author img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #D4A0B0;}
+        .testi-author .name{font-size:14px;font-weight:600;color:#1A1A1A;line-height:1.3;}
+        .testi-author .role{font-size:11.5px;color:#999;}
+
+        /* FOOTER */
+        .site-footer{
+            background:#0F1E33;
+            padding:60px 40px 0;
+        }
+        .footer-inner{
+            max-width:1200px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr;
+            gap:50px;
+            margin-bottom:40px;
+        }
+        .ft-about{}
+        .ft-logo{
+            display:flex;align-items:center;gap:12px;
+            margin-bottom:18px;
+        }
+        .ft-logo-icon{
+            width:46px;height:46px;
+            border-radius:12px;
+            background:linear-gradient(135deg,#2D6A4F,#1B4332);
+            display:flex;align-items:center;justify-content:center;
+            color:#E8D48B;
+            font-size:18px;font-weight:700;
+            font-family:'Playfair Display',serif;
+            flex-shrink:0;
+        }
+        .ft-logo-text{
+            font-family:'Playfair Display',serif;
+            font-size:19px;font-weight:700;
+            color:#FFFFFF;
+            line-height:1.2;
+        }
+        .ft-about p{
+            font-size:13px;line-height:1.85;
+            color:rgba(255,255,255,.55);
+            margin-bottom:20px;
+        }
+        .ft-socials{
+            display:flex;gap:10px;
+        }
+        .ft-socials a{
+            width:36px;height:36px;
+            border-radius:50%;
+            background:rgba(255,255,255,.07);
+            border:1px solid rgba(255,255,255,.1);
+            display:flex;align-items:center;justify-content:center;
+            color:rgba(255,255,255,.5);
+            text-decoration:none;font-size:13px;
+            transition:all .3s;
+        }
+        .ft-socials a:hover{
+            background:#2D6A4F;border-color:#2D6A4F;
+            color:#fff;transform:translateY(-3px);
+        }
+        .ft-col h4{
+            font-family:'Poppins',sans-serif;
+            font-size:15px;font-weight:600;
+            color:#FFFFFF;
+            margin-bottom:22px;
+            position:relative;
+            padding-bottom:12px;
+        }
+        .ft-col h4::after{
+            content:'';position:absolute;
+            bottom:0;left:0;width:30px;height:2px;
+            background:linear-gradient(90deg,#2D6A4F,#C9A84C);
+            border-radius:10px;
+        }
+        .ft-col ul{list-style:none;}
+        .ft-col ul li{margin-bottom:10px;}
+        .ft-col ul li a{
+            color:rgba(255,255,255,.5);
+            text-decoration:none;font-size:13px;
+            transition:all .3s;cursor:pointer;
+            display:inline-flex;align-items:center;gap:6px;
+        }
+        .ft-col ul li a:hover{color:#E8D48B;padding-left:4px;}
+        .ft-contact-item{
+            display:flex;align-items:flex-start;gap:12px;
+            margin-bottom:16px;
+        }
+        .ft-contact-item i{
+            color:#2D6A4F;
+            font-size:14px;
+            margin-top:3px;flex-shrink:0;
+            width:18px;text-align:center;
+        }
+        .ft-contact-item span{
+            font-size:13px;
+            color:rgba(255,255,255,.55);
+            line-height:1.6;
+        }
+        .ft-contact-item a{
+            color:rgba(255,255,255,.55);
+            text-decoration:none;font-size:13px;
+            transition:color .3s;
+        }
+        .ft-contact-item a:hover{color:#E8D48B;}
+        .ft-socials-row{
+            display:flex;gap:12px;
+            margin-top:18px;
+        }
+        .ft-socials-row a{
+            width:34px;height:34px;
+            border-radius:50%;
+            background:rgba(255,255,255,.07);
+            border:1px solid rgba(255,255,255,.1);
+            display:flex;align-items:center;justify-content:center;
+            color:rgba(255,255,255,.5);
+            text-decoration:none;font-size:13px;
+            transition:all .3s;
+        }
+        .ft-socials-row a:hover{
+            background:#2D6A4F;border-color:#2D6A4F;
+            color:#fff;transform:translateY(-3px);
+        }
+        .ft-bottom{
+            border-top:1px solid rgba(255,255,255,.06);
+            padding-top:22px;
+            text-align:center;
+            font-size:12px;
+            color:rgba(255,255,255,.35);
+        }
+        .ft-bottom a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+        .ft-bottom a:hover{color:#E8D48B;}
+
+        /* RESPONSIVE */
+        @media(max-width:1024px){
+            .about-grid{gap:44px;}.about-img-wrap img{height:460px;}
+            .srv-grid{grid-template-columns:repeat(2,1fr);gap:22px;}
+            .ethical-grid{grid-template-columns:repeat(2,1fr);}
+            .team-grid{gap:36px;}
+            .training-grid{gap:40px;}
+            .testi-grid{grid-template-columns:repeat(2,1fr);gap:22px;}
+            .footer-inner{grid-template-columns:1fr 1fr;gap:36px;}
+        }
+        @media(max-width:768px){
+            .nav-inner{padding:0 20px;}.nav-center{display:none;}.lang-btn{display:none;}.hamburger{display:flex;}
+            .hero{min-height:600px;}.hero-btns{flex-direction:column;align-items:center;}
+            .about-section{padding:50px 20px 60px;}.about-grid{grid-template-columns:1fr;gap:36px;}.about-img-wrap img{height:360px;}
+            .mv-grid{grid-template-columns:1fr;}
+            .services-section{padding:50px 20px 60px;}.srv-grid{grid-template-columns:1fr;gap:20px;max-width:440px;margin:0 auto;}
+            .ethical-section{padding:60px 20px;}.ethical-grid{grid-template-columns:1fr;gap:18px;max-width:440px;margin:0 auto;}
+            .team-section{padding:60px 20px;}.team-grid{grid-template-columns:1fr;gap:36px;max-width:420px;margin:0 auto;}.team-photo img{height:360px;}
+            .training-section{padding:60px 20px;}.training-grid{grid-template-columns:1fr;gap:36px;}.training-img-wrap img{height:280px;}
+            .testimonial-section{padding:60px 20px;}.testi-grid{grid-template-columns:1fr;gap:20px;max-width:460px;margin:0 auto;}
+            .site-footer{padding:50px 20px 0;}
+            .footer-inner{grid-template-columns:1fr;gap:30px;}
+        }
+        @media(max-width:480px){
+            .about-img-wrap img{height:280px;}
+            .exp-badge{bottom:14px;right:14px;padding:12px 14px;}.exp-badge .badge-ico{width:38px;height:38px;font-size:15px;}.exp-badge .badge-txt .num{font-size:18px;}
+            .corner-tl,.corner-br{width:50px;height:50px;}
+            .srv-card-img{height:180px;}
+            .team-photo img{height:300px;}.team-name{font-size:19px;}
+            .training-img-wrap img{height:240px;}
+            .loader-logo{font-size:24px;}
+        }
+
+        /* SCROLL ANIMATION */
+        .anim{opacity:0;transform:translateY(42px) scale(.98);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .8s ease;transition-delay:var(--delay,0s);will-change:transform,opacity,filter;}
+        .anim.vis{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+        .anim img{transform-origin:center;transition:transform .6s ease;}
+        .anim:hover img{transform:scale(1.03);}
+        @media (prefers-reduced-motion: reduce){
+            html{scroll-behavior:auto;}
+            .anim,.hero-badge,.hero-overlay h1,.hero-overlay p,.hero-btns,.scroll-indicator,.navbar,.loader-logo,.loader-sub,.loader-bar-wrap,.loader-bar{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important;}
+            .page-loader{display:none!important;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE LOAD OVERLAY -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-logo">USMANI'S</div>
+    <div class="loader-sub">Financial Consultancy</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a class="logo" href="#"><span class="top">USMANI'S</span><span class="bottom">Financial Consultancy</span></a>
+        <ul class="nav-center" id="navCenter">
+            <a class="active" onclick="goTo('hero')">Home</a>
+            <a onclick="goTo('about')">About</a>
+            <a onclick="goTo('services')">Services</a>
+            <a onclick="goTo('ethical')">Why Us</a>
+            <a onclick="goTo('team')">Team</a>
+            <a onclick="goTo('training')">Training</a>
+            <a onclick="goTo('testi')">Reviews</a>
+            <a onclick="goTo('services')">Contact Us</a>
+        </ul>
+        <div class="nav-right">
+            <div style="position:relative;">
+                <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN <i class="fa-solid fa-chevron-down"></i>
+                    <div class="lang-dropdown" id="langDrop">
+                        <a class="active-lang" onclick="selectLang('EN')"><span>🇬🇧</span> English</a>
+                        <a onclick="selectLang('UR')"><span>🇵🇰</span> Urdu</a>
+                        <a onclick="selectLang('AR')"><span>🇸🇦</span> Arabic</a>
+                    </div>
+                </button>
+            </div>
+            <button class="hamburger" onclick="document.getElementById('mobMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobMenu" style="display:none;position:fixed;top:72px;left:0;width:100%;background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06);box-shadow:0 8px 24px rgba(0,0,0,.06);padding:16px 30px;flex-direction:column;gap:4px;z-index:999;">
+    <a href="#" onclick="goTo('hero')" style="text-decoration:none;color:#1A1A1A;font-size:14px;font-weight:600;padding:10px 0;border-bottom:1px solid #F0F0F0;">Home</a>
+    <a href="#" onclick="goTo('about')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">About</a>
+    <a href="#" onclick="goTo('services')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">Services</a>
+    <a href="#" onclick="goTo('ethical')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">Why Us</a>
+    <a href="#" onclick="goTo('team')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">Team</a>
+    <a href="#" onclick="goTo('training')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">Training</a>
+    <a href="#" onclick="goTo('testi')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;border-bottom:1px solid #F0F0F0;">Reviews</a>
+    <a href="#" onclick="goTo('services')" style="text-decoration:none;color:#555;font-size:14px;padding:10px 0;">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+    <div class="hero-img">
+        <div class="hero-slide-track">
+            <div class="hero-slide-group">
+                <img src="https://usmanisfinancialconsultancy.com/storage/heroes/MIULoil3jTHfHQHgxEKPeYtDGM5yXZvtVjLHQInR.jpg" alt="Night Mosque Scene">
+            </div>
+            <div class="hero-slide-group">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/moraine-lake-and-the-valley-of-the-ten-peaks-in-the-royalty-free-image-1571062944.jpg?crop=0.654xw:1.00xh;0.252xw,0&resize=1200:*" alt="Mosque with flowers">
+            </div>
+        </div>
+    </div>
+    <div class="hero-overlay">
+        <div class="hero-badge"><i class="fa-solid fa-mosque"></i> Shariah Compliant Finance</div>
+        <h1>Empowering Islamic Finance, <em>Globally</em></h1>
+        <p>Specializes in Shariah-compliant finance, eliminating Riba and providing Halal financial solutions for individuals and businesses worldwide.</p>
+        <div class="hero-btns">
+            <button class="h-btn gold" onclick="goTo('services')">Our Services <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="h-btn ghost" onclick="goTo('about')">Learn More <i class="fa-solid fa-play"></i></button>
+        </div>
+    </div>
+    <div class="scroll-indicator"><div class="scroll-mouse"></div><span>Scroll</span></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="about-grid">
+        <div class="about-left anim">
+            <div class="about-label"><span class="dash"></span> About Us</div>
+            <h2 class="about-heading">A Trusted <em>Shariah-Compliant</em> Financial Consultancy</h2>
+            <p class="about-text">Usmani's Financial Consultancy (UFC) is a leading Islamic-compliant financial consultancy dedicated to eliminating Riba and non-Islamic agreements from financial transactions. We provide financial services that strictly adhere to Islamic principles and ethical standards.</p>
+            <p class="about-text">Our team of certified Shariah scholars and financial experts ensures that every advisory, product, and solution we deliver is fully compliant with Islamic jurisprudence.</p>
+            <div class="leader-box">
+                <div class="leader-ico"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="leader-info"><div class="title">President</div><div class="name">Dr. Mufti Hassan Usmani</div></div>
+            </div>
+            <div class="mv-grid">
+                <div class="mv-card anim"><div class="mv-ico"><i class="fa-solid fa-bullseye"></i></div><h4>Our Mission</h4><p>To empower individuals and businesses to navigate the financial landscape in accordance with Islamic financial principles.</p></div>
+                <div class="mv-card anim"><div class="mv-ico"><i class="fa-solid fa-eye"></i></div><h4>Our Vision</h4><p>To become a leading force in global Islamic finance, driving economic justice and prosperity worldwide.</p></div>
+            </div>
+        </div>
+        <div class="about-right anim">
+            <div class="about-img-wrap"><img src="https://usmanisfinancialconsultancy.com/storage/abouts/f4KKg1kmuCenHeWMlGNElUElSR1KP9mp3IZzhtO6.jpg" alt="About Usmani's Financial Consultancy"></div>
+            <div class="corner-tl"></div><div class="corner-br"></div>
+            <div class="exp-badge"><div class="badge-ico"><i class="fa-solid fa-mosque"></i></div><div class="badge-txt"><div class="num">14+</div><div class="lab">Years of Excellence</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="srv-header anim">
+        <div class="srv-label">What We Offer</div>
+        <h2>We Provide Best Offer For The Services</h2>
+        <p>Comprehensive Shariah-compliant financial solutions designed to meet the needs of individuals and businesses while adhering to Islamic principles.</p>
+    </div>
+    <div class="srv-grid">
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/hjIKOdgeyj0rRvSRA8OVAM4gacE845ZIcyfNKbc7.jpg" alt="Product Development"><div class="srv-card-num">01</div></div><div class="srv-card-body"><div class="srv-card-cat">Islamic Finance</div><h4>Product Development</h4><p>Designing and structuring innovative Shariah-compliant financial products tailored to market needs and Islamic jurisprudence standards.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/1h2HSaS6LzIyyMNRFc2YDY9BFKtRYx918CuhuIgr.jpg" alt="Sharia Review and Audit"><div class="srv-card-num">02</div></div><div class="srv-card-body"><div class="srv-card-cat">Compliance</div><h4>Sharia Review and Audit</h4><p>Thorough Shariah audit and review of financial operations, contracts, and products to ensure full compliance with Islamic law.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/IXir6FZoIscQGZhPvXjYuwZSi5c6Issi831IPNMb.jpg" alt="Advisory and Corporate Restructuring"><div class="srv-card-num">03</div></div><div class="srv-card-body"><div class="srv-card-cat">Consulting</div><h4>Advisory and Corporate Restructuring</h4><p>Expert advisory on corporate restructuring, mergers, and business transformation aligned with Shariah principles and ethical finance.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/Wc2h1T8wq1HSzGBJuhvqXkdBBW7N8iOJm4WcxytL.jpg" alt="Corporate Governance"><div class="srv-card-num">04</div></div><div class="srv-card-body"><div class="srv-card-cat">Governance</div><h4>Corporate Governance</h4><p>Establishing robust corporate governance frameworks that integrate Islamic ethical standards with modern regulatory requirements.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/wkaT4p18cNXyVOOakIoePBl8IH5dlXlEXoF4YTZf.jpg" alt="Sukuk Structuring"><div class="srv-card-num">05</div></div><div class="srv-card-body"><div class="srv-card-cat">Sukuk</div><h4>Sukuk Structuring</h4><p>End-to-end Sukuk structuring and advisory for Islamic bonds, ensuring compliance with AAOIFI standards and investor requirements.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+        <div class="srv-card anim"><div class="srv-card-img"><img src="https://usmanisfinancialconsultancy.com/storage/services/ij6Vov59G31zjrEOeeI6PMzXh7U05bXBFE1fDqwr.jpg" alt="Islamic Treasury Management"><div class="srv-card-num">06</div></div><div class="srv-card-body"><div class="srv-card-cat">Treasury</div><h4>Islamic Treasury Management</h4><p>Comprehensive treasury and liquidity management solutions using Shariah-compliant instruments for banks and financial institutions.</p><button class="learn-more">Learn More <i class="fa-solid fa-arrow-right"></i></button></div></div>
+    </div>
+</section>
+
+<!-- ETHICAL -->
+<section class="ethical-section" id="ethical">
+    <div class="ethical-inner">
+        <div class="ethical-header anim">
+            <div class="ethical-label">Why Choose Us</div>
+            <h2>Ethical Financial Solutions, Guided by Shariah Principles</h2>
+            <p>We are committed to delivering financial services rooted in Islamic ethics, ensuring every solution is transparent, fair, and fully compliant with Shariah law.</p>
+        </div>
+        <div class="ethical-grid">
+            <div class="ethical-card anim"><div class="ethical-ico"><i class="fa-solid fa-scale-balanced"></i></div><h4>Expert Shariah-Compliant Financial Solutions</h4><p>Our certified Shariah scholars and financial experts craft solutions that strictly adhere to Islamic jurisprudence.</p></div>
+            <div class="ethical-card anim"><div class="ethical-ico"><i class="fa-solid fa-earth-americas"></i></div><h4>Global Partnerships And Strategic Expertise</h4><p>We maintain strategic partnerships with leading Islamic financial institutions worldwide.</p></div>
+            <div class="ethical-card anim"><div class="ethical-ico"><i class="fa-solid fa-hand-holding-dollar"></i></div><h4>Focus On Interest-Free (Riba-Free) Finance</h4><p>Dedicated to eliminating Riba from all financial transactions, offering pure Halal alternatives.</p></div>
+            <div class="ethical-card anim"><div class="ethical-ico"><i class="fa-solid fa-book-open-reader"></i></div><h4>In-Depth Knowledge And Consultation</h4><p>Comprehensive consultation backed by deep knowledge of Islamic finance, personalized to your needs.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+    <div class="team-header anim">
+        <div class="team-label">Our Team</div>
+        <h2>Meet Our Awesome and Expert Team Members</h2>
+    </div>
+    <p class="team-intro anim">UFC is led by <strong>Dr. Mufti Hassan Usmani</strong> (President), son of a renowned Islamic scholar, who has dedicated his career to promoting Shariah-compliant finance. Together with <strong>Shahzad Ahmad</strong> (Co-Founder), they have built a team committed to providing fair, transparent, and interest-free financial solutions. Our team members come from multiple countries, bringing diverse expertise and a shared commitment to Islamic financial excellence.</p>
+    <div class="team-grid">
+        <div class="team-member anim"><div class="team-photo"><img src="https://usmanisfinancialconsultancy.com/assets/images/mufti-sahab.jpeg" alt="Dr Mufti Hassan Usmani"></div><div class="team-name">Dr Mufti Hassan Usmani</div><div class="team-role">President</div></div>
+        <div class="team-member anim"><div class="team-photo"><img src="https://usmanisfinancialconsultancy.com/assets/images/shezad-ahmad.jpeg" alt="Shahzad Ahmad"></div><div class="team-name">Shahzad Ahmad</div><div class="team-role">Co-Founder</div></div>
+    </div>
+</section>
+
+<!-- TRAINING -->
+<section class="training-section" id="training">
+    <div class="training-header anim">
+        <div class="training-label">Capacity Building</div>
+        <h2>Training and Development Services</h2>
+    </div>
+    <div class="training-grid">
+        <div class="training-left anim">
+            <p class="training-desc">Empowering Clients with Knowledge on Shariah-Compliant Finance. We offer comprehensive training programs designed to equip individuals and organizations with the understanding and skills needed to navigate the world of Islamic finance confidently.</p>
+            <div class="train-feat"><div class="train-feat-ico"><i class="fa-solid fa-users-rectangle"></i></div><div><h4>Interactive Workshops and Webinars</h4><p>Engaging sessions led by Islamic finance experts, covering topics from Shariah principles to practical financial structuring and compliance.</p></div></div>
+            <div class="train-feat"><div class="train-feat-ico"><i class="fa-solid fa-comments"></i></div><div><h4>One-on-One Consultations</h4><p>Personalized guidance sessions tailored to your specific financial needs, providing direct access to our certified Shariah advisors and consultants.</p></div></div>
+            <div class="train-feat"><div class="train-feat-ico"><i class="fa-solid fa-graduation-cap"></i></div><div><h4>Continuous Learning Opportunities</h4><p>Ongoing educational programs, certification courses, and resource materials to keep you updated on the latest developments in Islamic finance.</p></div></div>
+        </div>
+        <div class="training-right anim">
+            <div class="training-img-wrap">
+                <img src="https://usmanisfinancialconsultancy.com/assets/training/workshop-1.jpg" alt="Interactive Workshops and Webinars">
+                <div class="training-img-caption"><h4>Interactive Workshops and Webinars</h4><p>Our experts deliver Islamic finance knowledge through engaging workshops and webinars, enabling participants to understand and implement Shariah-compliant financial practices effectively.</p></div>
+            </div>
+            <div class="training-extra"><strong>Programs designed for:</strong> Financial institutions, corporate teams, regulatory bodies, university students, and individual professionals seeking to deepen their understanding of Islamic finance and Shariah compliance.</div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section" id="testi">
+    <div class="testi-header anim">
+        <div class="testi-label">Our Clients Reviews</div>
+        <h2>Testimonial Our Clients Reviews</h2>
+    </div>
+    <p class="testi-intro anim">Usmani's Financial Consultancy has been widely praised by clients for its expert guidance in Shariah-compliant finance. Our commitment to providing solutions that align with Islamic values has earned us the trust of individuals and organizations worldwide.</p>
+    <div class="testi-grid">
+        <div class="testi-card anim">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="testi-text">"UFC has been instrumental in helping our organization transition to completely interest-free financial strategies. Their expertise in Shariah-compliant finance is unmatched, and their guidance has given us the confidence to operate fully within Islamic financial principles."</p>
+            <div class="testi-divider"></div>
+            <div class="testi-author"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80" alt="Ahmed M."><div><div class="name">Ahmed M.</div><div class="role">CEO, Ethical Investment Group</div></div></div>
+        </div>
+        <div class="testi-card anim">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="testi-text">"Working with Usmani's Financial Consultancy has been a transformative experience. Their deep understanding of Islamic finance, combined with practical business insight, helped us restructure our entire portfolio in a Shariah-compliant manner."</p>
+            <div class="testi-divider"></div>
+            <div class="testi-author"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=250&q=80" alt="Omar R."><div><div class="name">Omar R.</div><div class="role">CFO, Al-Baraka Holdings</div></div></div>
+        </div>
+        <div class="testi-card anim">
+            <div class="testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="testi-text">"The training programs offered by UFC are exceptional. They provided our team with comprehensive knowledge of Islamic finance principles, enabling us to make informed decisions that align with our values and regulatory requirements."</p>
+            <div class="testi-divider"></div>
+            <div class="testi-author"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=250&q=80" alt="Fatima K."><div><div class="name">Fatima K.</div><div class="role">Director, Islamic Finance Academy</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="ft-about">
+            <div class="ft-logo">
+                <div class="ft-logo-icon">U</div>
+                <div class="ft-logo-text">Usmani's Financial<br>Consultancy</div>
+            </div>
+            <p>A leading Islamic-compliant financial consultancy dedicated to eliminating Riba and providing Halal financial solutions for individuals and businesses worldwide.</p>
+            <div class="ft-socials">
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="ft-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a onclick="goTo('hero')">Home</a></li>
+                <li><a onclick="goTo('about')">About Us</a></li>
+                <li><a onclick="goTo('services')">Services</a></li>
+                <li><a onclick="goTo('ethical')">Why Choose Us</a></li>
+                <li><a onclick="goTo('team')">Our Team</a></li>
+                <li><a onclick="goTo('training')">Training</a></li>
+            </ul>
+        </div>
+        <div class="ft-col">
+            <h4>Contact Info</h4>
+            <div class="ft-contact-item"><i class="fa-solid fa-location-dot"></i><span>Office 12, Business Tower,<br>Karachi, Pakistan</span></div>
+            <div class="ft-contact-item"><i class="fa-solid fa-phone"></i><a href="tel:+923001234567">+92 300 123 4567</a></div>
+            <div class="ft-contact-item"><i class="fa-solid fa-envelope"></i><a href="mailto:info@usmanisfc.com">info@usmanisfc.com</a></div>
+            <div class="ft-socials-row">
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="ft-bottom">
+        &copy; 2025 Usmani's Financial Consultancy. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+</footer>
+
+<script>
+    /* ===== PAGE LOADER — slide up after loading ===== */
+    window.addEventListener('load', function() {
+        var loader = document.getElementById('pageLoader');
+        /* Wait for the loading bar animation to finish (~2.2s) then slide up */
+        setTimeout(function() {
+            loader.classList.add('slide-up');
+            /* Remove from DOM after transition */
+            setTimeout(function() {
+                loader.style.display = 'none';
+            }, 1100);
+        }, 2200);
+    });
+
+    /* ===== NAVBAR SCROLL EFFECT ===== */
+    window.addEventListener('scroll', function() {
+        var nav = document.getElementById('navbar');
+        if (window.scrollY > 60) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    /* ===== SMOOTH SCROLL NAVIGATION ===== */
+    function goTo(id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        /* Close mobile menu if open */
+        var mob = document.getElementById('mobMenu');
+        if (mob) mob.style.display = 'none';
+    }
+
+    /* ===== LANGUAGE DROPDOWN ===== */
+    function toggleLang() {
+        var btn = document.getElementById('langBtn');
+        var drop = document.getElementById('langDrop');
+        btn.classList.toggle('open');
+        drop.classList.toggle('show');
+    }
+    function selectLang(lang) {
+        var btn = document.getElementById('langBtn');
+        btn.innerHTML = lang + ' <i class="fa-solid fa-chevron-down"></i>';
+        btn.classList.remove('open');
+        document.getElementById('langDrop').classList.remove('show');
+    }
+    /* Close dropdown on outside click */
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('#langBtn')) {
+            document.getElementById('langBtn').classList.remove('open');
+            document.getElementById('langDrop').classList.remove('show');
+        }
+    });
+
+    /* ===== HAMBURGER MOBILE MENU ===== */
+    document.querySelector('.hamburger').addEventListener('click', function() {
+        var mob = document.getElementById('mobMenu');
+        if (mob.style.display === 'none' || !mob.style.display) {
+            mob.style.display = 'flex';
+        } else {
+            mob.style.display = 'none';
+        }
+    });
+
+    /* ===== SCROLL REVEAL ANIMATION ===== */
+    var animEls = document.querySelectorAll('.anim');
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('vis');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    animEls.forEach(function(el, i) {
+        el.style.setProperty('--delay', (i % 4) * 0.1 + 's');
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
